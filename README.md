@@ -17,16 +17,37 @@ cd ~/tmux-setup
 1. installs `tmux` + `git` (dnf → yum → apt),
 2. installs `xclip`/`xsel` if available (system-clipboard yank; optional),
 3. symlinks `~/.tmux.conf` → this repo (backs up any existing one to `.bak`),
-4. installs TPM + all plugins headlessly.
+4. installs TPM + all plugins headlessly,
+5. if a GNOME desktop is detected, runs `theme.sh` (see below).
 
 Then just run `tmux`.
+
+## Theme (GNOME Terminal: catppuccin-mocha + JetBrains Mono)
+
+`install.sh` runs this automatically on a GNOME desktop, or run it on its own:
+
+```bash
+./theme.sh
+```
+
+It installs **JetBrains Mono** (distro package, else downloads the official
+release into `~/.local/share/fonts`) and applies the **catppuccin-mocha**
+palette + font to your **default** GNOME Terminal profile via `gsettings`.
+
+> Must run from **inside a GNOME Terminal window** (it needs the dconf/dbus
+> session). If it gets skipped during a headless install, just run `./theme.sh`
+> yourself afterward. Open a new tab to see the colours. It themes the *default*
+> profile — if you use a different one, set it as default first.
 
 ## For Claude Code (run this on the work box)
 
 > Clone `https://github.com/OC15141355/tmux-setup.git` and run `./install.sh`.
-> It sets up tmux with the config in `tmux/.tmux.conf`. If `install.sh` can't
-> install a clipboard tool, that's fine — continue; copying still works inside
-> tmux. After it finishes, verify with `tmux new -d -s test && tmux ls && tmux kill-session -t test`.
+> It sets up tmux with the config in `tmux/.tmux.conf`, and (on a GNOME desktop)
+> applies the catppuccin-mocha theme + JetBrains Mono via `theme.sh`. If
+> `install.sh` can't install a clipboard tool, that's fine — continue. After it
+> finishes, verify tmux with `tmux new -d -s test && tmux ls && tmux kill-session -t test`.
+> If the theme step was skipped (no GNOME session at run time), tell the user to
+> run `./theme.sh` themselves from inside a GNOME Terminal window.
 
 ## What you get
 

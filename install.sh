@@ -54,6 +54,16 @@ fi
 echo "==> Installing plugins"
 "$TPM_DIR/bin/install_plugins" || true
 
+# --- GNOME Terminal appearance (colors + font), if on a GNOME desktop ------
+if command -v gsettings >/dev/null 2>&1 \
+   && gsettings get org.gnome.Terminal.ProfilesList default >/dev/null 2>&1; then
+  echo "==> GNOME Terminal detected — applying theme (catppuccin-mocha + JetBrains Mono)"
+  "$REPO_DIR/theme.sh" || echo "   (theme step hit an issue; tmux itself is fine)"
+else
+  echo "==> No GNOME Terminal session detected — skipping theme."
+  echo "    Run ./theme.sh later from inside a GNOME Terminal window if you want it."
+fi
+
 cat <<'EOF'
 
 Done. ✅
